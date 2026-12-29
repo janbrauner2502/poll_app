@@ -1,0 +1,171 @@
+:host {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-primary-purple);
+}
+
+header {
+  width: min(calc(100% - 2rem), 76.25rem);
+  margin: 2.5rem auto 6rem auto;
+  height: 3rem;
+
+  a {
+    display: inline-block;
+    height: 3rem;
+
+    img {
+      height: 3rem;
+    }
+  }
+
+
+  @media (max-width: 768px) {
+    margin: 3rem auto 3.375rem auto;
+  }
+}
+
+main {
+  width: min(calc(100% - 2rem), 76.25rem);
+  margin: 0 auto;
+
+  .hero {
+    display: grid;
+    grid-template-columns: 1.7fr 1fr;
+    grid-template-rows: auto auto 1fr;
+    gap: 0 2rem;
+    grid-template-areas:
+    "h1 hero__image"
+    "p hero__image"
+    "button hero__image";
+
+    @media (max-width: 768px) {
+      grid-template-areas:
+      "h1"
+      "hero__image"
+      "p"
+      "button";
+      grid-template-rows: repeat(4, auto);
+      grid-template-columns: 1fr;
+    }
+
+    h1 {
+      grid-area: h1;
+      font-family: "Nerko One", serif;
+      font-weight: 400;
+      font-size: clamp(3.875rem, 3.1964rem + 3.3929vw, 6.25rem);
+      line-height: clamp(3.125rem, 2.4286rem + 3.4821vw, 5.5625rem);
+      color: var(--color-primary-orange);
+
+      @media (max-width: 768px) {
+        margin-bottom: 1.5rem;
+      }
+    }
+
+    p {
+      grid-area: p;
+      font-family: Mulish, serif;
+      font-weight: 600;
+      font-size: clamp(1.125rem, 1.0179rem + 0.5357vw, 1.5rem);
+      color: #ffffff;
+      margin-top: 1.5rem;
+    }
+
+    &__action {
+      margin-top: 2.5rem;
+      grid-area: button;
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-start;
+
+      @media (max-width: 768px) {
+        margin-top: 3.375rem;
+        justify-content: center;
+      }
+
+
+      button {
+        cursor: pointer;
+        border-radius: 10px;
+        padding: .75rem 1rem;
+        background-color: var(--color-secondary-orange);
+        color: var(--color-dark-text);
+        font-size: 1.125rem;
+        font-family: Nokora, serif;
+        font-weight: 700;
+        transition: background-color 200ms ease-in-out;
+
+        span {
+          transition: all 200ms ease-in-out;
+          display: flex;
+          gap: 0;
+          height: 1.5rem;
+
+          &::after {
+            transition: all 200ms ease-in-out;
+            visibility: hidden;
+            content: "";
+            height: 1.5rem;
+            width: 0;
+            background: url("/assets/img/add_survey_circle.svg") center / contain no-repeat;
+          }
+        }
+
+        @media (hover: hover) {
+          &:hover {
+            background-color: var(--color-primary-orange);
+
+            span {
+              gap: .75rem;
+
+              &::after {
+                rotate: 90deg;
+                visibility: visible;
+                width: 1.5rem;
+
+              }
+            }
+          }
+        }
+        @media (hover: none) {
+          background-color: var(--color-primary-orange);
+
+          span {
+            gap: .75rem;
+
+            &::after {
+              visibility: visible;
+              width: 1.5rem;
+            }
+          }
+        }
+      }
+    }
+
+    &__image {
+      grid-area: hero__image;
+      height: 26.25rem;
+      background-image: url("/assets/img/homepage_phone_img.svg");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: contain;
+      transition: all 500ms ease-in-out;
+
+
+      @media (hover: hover) {
+        &:hover {
+          background-image: url("/assets/img/homepage_phone_img_hover.svg");
+          transform: scale(1.05);
+        }
+      }
+
+      @media (max-width: 768px) {
+        height: 15.625rem;
+      }
+    }
+  }
+}
+
+
+
+
