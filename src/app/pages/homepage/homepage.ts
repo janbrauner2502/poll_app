@@ -2,9 +2,7 @@ import {Component} from '@angular/core';
 import {RouterLink} from '@angular/router';
 
 @Component({
-  imports: [
-    RouterLink
-  ],
+  imports: [RouterLink],
   selector: 'app-homepage',
   styleUrl: './homepage.scss',
   templateUrl: './homepage.html',

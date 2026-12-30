@@ -7,7 +7,7 @@
 
 header {
   width: min(calc(100% - 2rem), 76.25rem);
-  margin: 2.5rem auto 6rem auto;
+  margin: 2.5rem auto 5.75rem auto;
   height: 3rem;
 
   a {
@@ -164,7 +164,60 @@ main {
       }
     }
   }
+
+  .survey {
+    margin: 5.625rem auto 1.5rem auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: min(100%, 65.125rem);
+
+    h2 {
+      font-family: Nerko One, serif;
+      font-weight: 400;
+      font-size: clamp(3.375rem, 2.9789rem + 1.6901vw, 4.5rem);
+      text-align: center;
+      color: var(--color-primary-orange);
+    }
+
+    p {
+      font-family: Mulish, serif;
+      font-weight: 500;
+      font-size: clamp(1.5rem, 1.2928rem + 0.884vw, 2rem);
+      margin-top: 3.5rem;
+      color: #ffffff;
+    }
+
+    &__ending-soon-list {
+      width: 100%;
+      margin: 2rem 0;
+      display: flex;
+      justify-content: center;
+      column-gap: 2rem;
+
+      @media (max-width: 1024px) {
+        justify-content: flex-start;
+        overflow-x: auto;
+      }
+    }
+
+    &__ending-soon-card {
+      width: clamp(15.625rem, calc(13.683rem + 8.284vw), 20rem);
+      height: clamp(14.5rem, calc(12.337rem + 9.231vw), 19.375rem);
+      padding: 1.5rem 1.125rem;
+      border-top-right-radius: 5rem;
+      background-color: var(--color-bg-detail);
+
+      @media (max-width: 1024px) {
+        flex-shrink: 0;
+      }
+    }
+  }
 }
+
+
+
 
 
 

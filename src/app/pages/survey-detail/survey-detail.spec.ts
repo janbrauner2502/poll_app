@@ -8,6 +8,7 @@ describe('SurveyDetail', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [SurveyDetail],
+      providers: [],
     }).compileComponents();
 
     fixture = TestBed.createComponent(SurveyDetail);
