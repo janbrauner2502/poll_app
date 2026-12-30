@@ -181,7 +181,7 @@ main {
       color: var(--color-primary-orange);
     }
 
-    p {
+    h3 {
       font-family: Mulish, serif;
       font-weight: 500;
       font-size: clamp(1.5rem, 1.2928rem + 0.884vw, 2rem);
@@ -199,18 +199,57 @@ main {
       @media (max-width: 1024px) {
         justify-content: flex-start;
         overflow-x: auto;
+        scroll-snap-type: x mandatory;
       }
     }
 
     &__ending-soon-card {
+      display: flex;
+      flex-direction: column;
+      font-family: Mulish, serif;
       width: clamp(15.625rem, calc(13.683rem + 8.284vw), 20rem);
       height: clamp(14.5rem, calc(12.337rem + 9.231vw), 19.375rem);
-      padding: 1.5rem 1.125rem;
+      padding: 1.5rem clamp(1rem, calc(0.223rem + 3.314vw), 2.75rem) clamp(1.5rem, calc(0.501rem + 4.26vw), 3.75rem);
       border-top-right-radius: 5rem;
-      background-color: var(--color-bg-detail);
+      background-color: var(--color-ending-soon);
+      color: var(--color-primary-purple);
+
+      > p {
+        font-weight: 600;
+        font-size: .875rem;
+        margin-bottom: .5rem;
+      }
+
+      > h4 {
+        font-weight: 700;
+        font-size: 1.625rem;
+      }
+
+      > div {
+        margin-top: auto;
+        font-weight: 500;
+        width: fit-content;
+        border-top-right-radius: .875rem;
+        padding: 3px 6px;
+        font-size: .875rem;
+        background-color: var(--color-secondary-orange);
+      }
+
+      @media (hover: hover) {
+        &:hover {
+          background-color: var(--color-ending-soon-hover);
+        }
+      }
+
+      @media (hover: none) {
+        &:active {
+          background-color: var(--color-ending-soon-hover);
+        }
+      }
 
       @media (max-width: 1024px) {
         flex-shrink: 0;
+        scroll-snap-align: start;
       }
     }
   }

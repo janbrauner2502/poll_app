@@ -1,5 +1,5 @@
 <header>
-  <a routerLink="/">
+  <a [routerLink]="['/']">
     <img src="/assets/img/icon_poll_app_orange.svg" alt="PollApp Home">
   </a>
 </header>
@@ -16,11 +16,30 @@
 
   <section class="survey">
     <h2>Your surveys</h2>
-    <p>Ending soon surveys</p>
+    <h3>Ending soon surveys</h3>
     <div class="survey__ending-soon-list">
-      <div class="survey__ending-soon-card"></div>
-      <div class="survey__ending-soon-card"></div>
-      <div class="survey__ending-soon-card"></div>
+      <a [routerLink]="['/survey', 1]">
+        <div class="survey__ending-soon-card">
+          <p>Team activities</p>
+          <h4>Let’s Plan the Next Team Event Together</h4>
+          <div>Ends in 1 Day</div>
+        </div>
+      </a>
+      <a [routerLink]="['/survey', 2]">
+        <div class="survey__ending-soon-card">
+          <p>Health & Wellness</p>
+          <h4>Fit & wellness survey!</h4>
+          <div>Ends in 2 Days</div>
+        </div>
+      </a>
+
+      <a [routerLink]="['/survey', 3]">
+        <div class="survey__ending-soon-card">
+          <p>Gaming & Entertainment</p>
+          <h4>Gaming habits and favorite games!</h4>
+          <div>Ends in 3 Days</div>
+        </div>
+      </a>
     </div>
   </section>
   <section>
