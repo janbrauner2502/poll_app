@@ -19,7 +19,6 @@ header {
     }
   }
 
-
   @media (max-width: 768px) {
     margin: 3rem auto 3.375rem auto;
   }
@@ -85,7 +84,6 @@ main {
 
 
       button {
-        cursor: pointer;
         border-radius: 10px;
         padding: .75rem 1rem;
         background-color: var(--color-secondary-orange);
@@ -114,6 +112,7 @@ main {
         @media (hover: hover) {
           &:hover {
             background-color: var(--color-primary-orange);
+            cursor: pointer;
 
             span {
               gap: .75rem;
@@ -166,7 +165,7 @@ main {
   }
 
   .survey {
-    margin: 5.625rem auto 1.5rem auto;
+    margin: 5.625rem auto 2.5rem auto;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -191,10 +190,10 @@ main {
 
     &__ending-soon-list {
       width: 100%;
-      margin: 2rem 0;
       display: flex;
       justify-content: center;
       column-gap: 2rem;
+      margin-top: 2rem;
 
       @media (max-width: 1024px) {
         justify-content: flex-start;
@@ -217,27 +216,29 @@ main {
       > p {
         font-weight: 600;
         font-size: .875rem;
-        margin-bottom: .5rem;
       }
 
       > h4 {
-        font-weight: 700;
+        display: -webkit-box;
         font-size: 1.625rem;
+        overflow: hidden;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 5;
+
+        @media (max-width: 1024px) {
+          -webkit-line-clamp: 4;
+        }
+
       }
 
       > div {
         margin-top: auto;
-        font-weight: 500;
-        width: fit-content;
-        border-top-right-radius: .875rem;
-        padding: 3px 6px;
-        font-size: .875rem;
-        background-color: var(--color-secondary-orange);
       }
 
       @media (hover: hover) {
         &:hover {
           background-color: var(--color-ending-soon-hover);
+          cursor: pointer;
         }
       }
 
@@ -251,6 +252,173 @@ main {
         flex-shrink: 0;
         scroll-snap-align: start;
       }
+    }
+  }
+
+  .survey-category {
+    display: flex;
+    align-items: center;
+    margin: 2.5rem auto 10rem auto;
+    flex-direction: column;
+    width: min(100%, 65.125rem);
+
+    @media (max-width: 768px) {
+      margin-top: 3rem;
+    }
+
+    &__filter-bar {
+      display: flex;
+      height: 100%;
+      width: 100%;
+      justify-content: space-between;
+      margin-bottom: 3.125rem;
+
+      @media (max-width: 768px) {
+        flex-direction: column;
+        row-gap: 3rem;
+      }
+    }
+
+    &__btn-wrapper {
+      display: flex;
+      height: 100%;
+      gap: 1.5rem;
+    }
+
+    &__btn {
+      font-family: Nokora, serif;
+      font-weight: 400;
+      width: 6.75rem;
+      padding: .125rem .725rem;
+      border-radius: 1.25rem;
+      background-color: var(--color-checked);
+
+      @media (hover: hover) {
+        &:hover {
+          background-color: var(--color-secondary-orange);
+          cursor: pointer;
+        }
+      }
+
+      &--active {
+        background-color: var(--color-primary-orange);
+      }
+    }
+
+    &__dropdown {
+      width: 206px;
+      padding: 4px 38px 4px 10px;
+      font-family: Mulish, serif;
+      font-size: 1.125rem;
+      height: 30px;
+      color: #111827;
+      background-color: #ffffff;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpolygon points='6,9 18,9 12,16' fill='%23ffb770'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 6px center;
+      background-size: 24px 24px;
+      border-radius: 6px;
+      -webkit-appearance: none;
+      appearance: none;
+      cursor: pointer;
+
+      /* the default outline is swapped for a focus ring, never just removed */
+      &:focus {
+        outline: none;
+        border-color: #3b82f6;
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.35);
+      }
+
+      /* keeps the open list readable, even with a see-through background */
+      & option {
+        color: #111827;
+        background-color: #ffffff;
+      }
+    }
+
+    &__list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      width: 100%;
+      row-gap: 1rem;
+      max-height: 26.5rem;
+      overflow-y: auto;
+      scroll-snap-type: y mandatory;
+
+      @media (max-width: 768px) {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      &-card {
+        display: flex;
+        flex-direction: column;
+        font-family: Mulish, serif;
+        margin-right: 1rem;
+        height: clamp(8.125rem, calc(9.93rem - 2.367vw), 9.375rem);
+        padding: .75rem 1.25rem;
+        border-radius: .25rem 3rem .25rem .25rem;
+        background-color: #D9D9D914;
+        scroll-snap-align: start;
+
+        @media (hover: hover) {
+          &:hover {
+            background-color: #D9D9D929;
+            cursor: pointer;
+          }
+        }
+        @media (max-width: 768px) {
+          margin-right: .125rem;
+        }
+
+        > p {
+          color: var(--color-secondary-orange);
+          font-weight: 500;
+          font-size: 1rem;
+        }
+
+        > h4 {
+          white-space: nowrap;
+          color: #ffffff;
+          font-size: clamp(1.25rem, calc(1.139rem + 0.473vw), 1.5rem);
+          overflow: hidden;
+          text-overflow: ellipsis;
+          mask-image: linear-gradient(to right, black 90%, transparent 100%);
+
+          @media (max-width: 768px) {
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+            white-space: normal;
+            mask-image: unset;
+          }
+        }
+
+        > div {
+          margin-top: auto;
+          margin-left: auto;
+        }
+      }
+    }
+
+  }
+
+  .survey__ending-soon-card,
+  .survey-category__list-card {
+    > p {
+      margin-bottom: .5rem;
+    }
+
+    > h4 {
+      font-weight: 700;
+    }
+
+    > div {
+      font-weight: 500;
+      width: fit-content;
+      border-top-right-radius: .875rem;
+      padding: 3px 6px;
+      font-size: .875rem;
+      background-color: var(--color-secondary-orange);
     }
   }
 }
