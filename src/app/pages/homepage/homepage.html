@@ -18,28 +18,20 @@
     <h2>Your surveys</h2>
     <h3>Ending soon surveys</h3>
     <div class="survey__ending-soon-list">
-      <a [routerLink]="['/survey', 1]">
-        <div class="survey__ending-soon-card">
-          <p>Team activities</p>
-          <h4 title="Let’s Plan the Next Team Event Together">Let’s Plan the Next Team Event Together</h4>
-          <div>Ends in 1 Day</div>
-        </div>
-      </a>
-      <a [routerLink]="['/survey', 2]">
-        <div class="survey__ending-soon-card">
-          <p>Health & Wellness</p>
-          <h4 title="Fit & wellness survey!">Fit & wellness survey!</h4>
-          <div>Ends in 2 Days</div>
-        </div>
-      </a>
-
-      <a [routerLink]="['/survey', 3]">
-        <div class="survey__ending-soon-card">
-          <p>Gaming & Entertainment</p>
-          <h4 title="Gaming habits and favorite games!">Gaming habits and favorite games!</h4>
-          <div>Ends in 3 Days</div>
-        </div>
-      </a>
+      @for (survey of surveyService.endingSoonList(); track survey.id) {
+        <a [routerLink]="['/survey', survey.id]">
+          <div class="survey__ending-soon-card">
+            <p>{{ survey.category }}</p>
+            <h4 title="{{survey.title}}">{{ survey.title }}</h4>
+            <div> @if (surveyService.remainingDays(survey.end_date) > 1) {
+              Ends in {{ surveyService.remainingDays(survey.end_date) }} Days
+            } @else {
+              Ends in {{ surveyService.remainingDays(survey.end_date) }} Day
+            }
+            </div>
+          </div>
+        </a>
+      }
     </div>
   </section>
   <section class="survey-category">
@@ -51,80 +43,19 @@
       <app-dropdown></app-dropdown>
     </div>
     <div class="survey-category__list">
-
-      <div class="survey-category__list-card">
-        <p>Team activities</p>
-        <h4 title="Let's Plan the Next Team Event Together">Let’s Plan the Next Team Event Together</h4>
-        <div>Ends in 1 Day</div>
-      </div>
-
-      <div class="survey-category__list-card">
-        <p>Gaming</p>
-        <h4 title="Gaming habits and favorite games!">Gaming habits and favorite games!</h4>
-        <div>Ends in 2 Days</div>
-      </div>
-
-      <div class="survey-category__list-card">
-        <p>Gaming</p>
-        <h4 title="Gaming habits and favorite games!">Gaming habits and favorite games!</h4>
-        <div>Ends in 2 Days</div>
-      </div>
-
-      <div class="survey-category__list-card">
-        <p>Healthy Lifestyle</p>
-        <h4 title="Healthier future: Fit & wellness survey!">Healthier future: Fit & wellness survey!</h4>
-        <div>Ends in 3 Days</div>
-      </div>
-
-      <div class="survey-category__list-card">
-        <p>Healthy Lifestyle</p>
-        <h4 title="Healthier future: Fit & wellness survey!">Healthier future: Fit & wellness survey!</h4>
-        <div>Ends in 3 Days</div>
-      </div>
-
-      <div class="survey-category__list-card">
-        <p>Team activities</p>
-        <h4 title="Let's Plan the Next Team Event Together">Let’s Plan the Next Team Event Together</h4>
-        <div>Ends in 4 Days</div>
-      </div>
-
-      <div class="survey-category__list-card">
-        <p>Education & Learning</p>
-        <h4 title="Which workshops should we offer next?">Which workshops should we offer next?</h4>
-        <div>Ends in 4 Days</div>
-      </div>
-
-      <div class="survey-category__list-card">
-        <p>Technology & Innovation</p>
-        <h4 title="How do you use AI tools at work?">How do you use AI tools at work?</h4>
-        <div>Ends in 5 Days</div>
-      </div>
-
-      <div class="survey-category__list-card">
-        <p>Lifestyle & Preferences</p>
-        <h4 title="Coffee, tea or something completely different to start your day?">Coffee, tea or something completely
-          different to start your day?</h4>
-        <div>Ends in 6 Days</div>
-      </div>
-
-      <div class="survey-category__list-card">
-        <p>Health & Wellness</p>
-        <h4 title="How do you recharge after work?">How do you recharge after work?</h4>
-        <div>Ends in 8 Days</div>
-      </div>
-
-      <div class="survey-category__list-card">
-        <p>Gaming & Entertainment</p>
-        <h4 title="Vote for our next movie night!">Vote for our next movie night!</h4>
-        <div>Ends in 10 Days</div>
-      </div>
-
-      <div class="survey-category__list-card">
-        <p>Team Activities</p>
-        <h4 title="Where should our summer party take place?">Where should our summer party take place?</h4>
-        <div>Ends in 14 Days</div>
-      </div>
-
+      @for (survey of surveyService.surveyList(); track survey.id) {
+        <a [routerLink]="['/survey', survey.id]">
+          <div class="survey-category__list-card">
+            <p>{{ survey.category }}</p>
+            <h4 title="{{ survey.title }}">{{ survey.title }}</h4>
+            <div>@if (surveyService.remainingDays(survey.end_date) > 1) {
+              Ends in {{ surveyService.remainingDays(survey.end_date) }} Days
+            } @else {
+              Ends in {{ surveyService.remainingDays(survey.end_date) }} Day
+            }</div>
+          </div>
+        </a>
+      }
     </div>
   </section>
 

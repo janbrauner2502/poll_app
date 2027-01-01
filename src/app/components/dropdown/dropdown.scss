@@ -66,6 +66,10 @@ ul {
     width: 100%;
     height: 1.625rem;
 
+    & + li {
+      margin-top: .25rem;
+    }
+
     > button {
       height: 100%;
       color: var(--color-primary-purple);
@@ -83,7 +87,7 @@ ul {
       @media(hover: hover) {
         &:hover {
           cursor: pointer;
-          background-color: var(--color-ending-soon);
+          background-color: var(--color-ending-soon-hover);
         }
       }
     }

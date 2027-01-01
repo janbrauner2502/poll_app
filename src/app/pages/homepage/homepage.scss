@@ -160,6 +160,8 @@ main {
 
       @media (max-width: 768px) {
         height: 15.625rem;
+        width: min(100%, 25rem);
+        justify-self: center;
       }
     }
   }
@@ -333,6 +335,7 @@ main {
         border-radius: .25rem 3rem .25rem .25rem;
         background-color: #D9D9D914;
         scroll-snap-align: start;
+        color: var(--color-dark-text);
 
         @media (hover: hover) {
           &:hover {
