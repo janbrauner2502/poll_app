@@ -356,14 +356,12 @@ main {
           font-size: clamp(1.25rem, calc(1.139rem + 0.473vw), 1.5rem);
           overflow: hidden;
           text-overflow: ellipsis;
-          mask-image: linear-gradient(to right, black 90%, transparent 100%);
 
           @media (max-width: 768px) {
             display: -webkit-box;
             -webkit-box-orient: vertical;
             -webkit-line-clamp: 2;
             white-space: normal;
-            mask-image: unset;
           }
         }
 

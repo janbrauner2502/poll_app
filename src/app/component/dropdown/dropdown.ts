@@ -10,7 +10,7 @@ import {SelectedCategory} from '../selected-category/selected-category';
   templateUrl: './dropdown.html',
 })
 export class Dropdown {
-  categoryArray: string[] = ["All Surveys", "Team Activities", "Health & Wellness", "Gaming & Entertainment", "Education & Learning", "Lifestyle & Preferences", "Technology & Innovation"]
+  categoryArray: string[] = ["All Surveys", "Gaming", "Healthy Lifestyle", "Team Activities", "Health & Wellness", "Gaming & Entertainment", "Education & Learning", "Lifestyle & Preferences", "Technology & Innovation"]
   categoryName = signal("");
 
   selectedCategory(category: string) {
