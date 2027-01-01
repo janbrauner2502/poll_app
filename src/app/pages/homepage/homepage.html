@@ -1,6 +1,6 @@
 <header>
   <a [routerLink]="['/']">
-    <img src="/assets/img/icon_poll_app_orange.svg" alt="PollApp Home">
+    <img src="/assets/icons/icon_poll_app_orange.svg" alt="PollApp Home">
   </a>
 </header>
 <main>
@@ -48,16 +48,7 @@
         <button class="survey-category__btn survey-category__btn--active">Active survey</button>
         <button class="survey-category__btn">Past survey</button>
       </div>
-      <select class="survey-category__dropdown" id="category" name="category" aria-label="Sort by categories">
-        <option value="" disabled selected>Sort by categories</option>
-        <option>All Surveys</option>
-        <option>Team Activities</option>
-        <option>Health & Wellness</option>
-        <option>Gaming & Entertainment</option>
-        <option>Education & Learning</option>
-        <option>Lifestyle & Preferences</option>
-        <option>Technology & Innovation</option>
-      </select>
+      <app-dropdown></app-dropdown>
     </div>
     <div class="survey-category__list">
 

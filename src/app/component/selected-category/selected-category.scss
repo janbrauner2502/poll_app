@@ -1,0 +1,18 @@
+.survey-category {
+  &__selected {
+    position: absolute;
+    position-anchor: --list-btn;
+    left: anchor(left);
+    top: anchor(bottom);
+    height: 26px;
+    padding-top: 4px;
+    padding-left: 12px;
+    border-radius: 6px;
+    font-family: Mulish, serif;
+    font-weight: 400;
+    font-size: .875rem;
+    line-height: 100%;
+    letter-spacing: 2%;
+    color: var(--color-primary-orange);
+  }
+}

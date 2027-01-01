@@ -105,7 +105,7 @@ main {
             content: "";
             height: 1.5rem;
             width: 0;
-            background: url("/assets/img/add_survey_circle.svg") center / contain no-repeat;
+            background: url("/assets/icons/add_survey_circle.svg") center / contain no-repeat;
           }
         }
 
@@ -144,7 +144,7 @@ main {
     &__image {
       grid-area: hero__image;
       height: 26.25rem;
-      background-image: url("/assets/img/homepage_phone_img.svg");
+      background-image: url("/assets/icons/homepage_phone_img.svg");
       background-repeat: no-repeat;
       background-position: center;
       background-size: contain;
@@ -153,7 +153,7 @@ main {
 
       @media (hover: hover) {
         &:hover {
-          background-image: url("/assets/img/homepage_phone_img_hover.svg");
+          background-image: url("/assets/icons/homepage_phone_img_hover.svg");
           transform: scale(1.05);
         }
       }
@@ -169,8 +169,11 @@ main {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    align-items: center;
     width: min(100%, 65.125rem);
+
+    @media (max-width: 768px) {
+      margin-top: 5rem;
+    }
 
     h2 {
       font-family: Nerko One, serif;
@@ -258,7 +261,7 @@ main {
   .survey-category {
     display: flex;
     align-items: center;
-    margin: 2.5rem auto 10rem auto;
+    margin: 2.5rem auto clamp(2rem, calc(-1.349rem + 14.884vw), 10rem);
     flex-direction: column;
     width: min(100%, 65.125rem);
 
@@ -305,55 +308,26 @@ main {
       }
     }
 
-    &__dropdown {
-      width: 206px;
-      padding: 4px 38px 4px 10px;
-      font-family: Mulish, serif;
-      font-size: 1.125rem;
-      height: 30px;
-      color: #111827;
-      background-color: #ffffff;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpolygon points='6,9 18,9 12,16' fill='%23ffb770'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 6px center;
-      background-size: 24px 24px;
-      border-radius: 6px;
-      -webkit-appearance: none;
-      appearance: none;
-      cursor: pointer;
-
-      /* the default outline is swapped for a focus ring, never just removed */
-      &:focus {
-        outline: none;
-        border-color: #3b82f6;
-        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.35);
-      }
-
-      /* keeps the open list readable, even with a see-through background */
-      & option {
-        color: #111827;
-        background-color: #ffffff;
-      }
-    }
 
     &__list {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       width: 100%;
-      row-gap: 1rem;
-      max-height: 26.5rem;
+      max-height: 27.25rem;
       overflow-y: auto;
       scroll-snap-type: y mandatory;
+      gap: 1.125rem 1rem;
 
       @media (max-width: 768px) {
         grid-template-columns: minmax(0, 1fr);
+        max-height: 61rem;
       }
 
       &-card {
         display: flex;
         flex-direction: column;
         font-family: Mulish, serif;
-        margin-right: 1rem;
+        margin-right: .125rem;
         height: clamp(8.125rem, calc(9.93rem - 2.367vw), 9.375rem);
         padding: .75rem 1.25rem;
         border-radius: .25rem 3rem .25rem .25rem;
@@ -416,12 +390,13 @@ main {
       font-weight: 500;
       width: fit-content;
       border-top-right-radius: .875rem;
-      padding: 3px 6px;
+      padding: .25rem .375rem;
       font-size: .875rem;
       background-color: var(--color-secondary-orange);
     }
   }
 }
+
 
 
 

@@ -1,0 +1,12 @@
+<button class="survey-category__dropdown" id="category" name="category" aria-label="Sort by categories"
+        popovertarget="categoryList" popovertargetaction="toggle">Sort by
+  categories
+</button>
+<app-selected-category [categoryName]="categoryName()"></app-selected-category>
+<ul popover id="categoryList">
+  @for (category of categoryArray; track $index) {
+    <li>
+      <button type="button" (click)="selectedCategory(category)" popovertarget="categoryList" popovertargetaction="hide">{{ category }}</button>
+    </li>
+  }
+</ul>

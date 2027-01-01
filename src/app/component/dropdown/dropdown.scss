@@ -1,0 +1,106 @@
+:host {
+  [popover] {
+    visibility: hidden;
+  }
+
+  [popover]:popover-open {
+    visibility: visible;
+    @starting-style {
+      visibility: hidden;
+    }
+  }
+
+  &:has([popover]:popover-open) {
+    .survey-category__dropdown {
+      background-color: #D9D9D91F;
+
+      &::after {
+        background: url("/assets/icons/arrow_drop_down_active.svg") center / contain no-repeat;
+        rotate: 180deg;
+        transition: rotate 200ms;
+      }
+    }
+  }
+}
+
+.survey-category {
+  &__dropdown {
+    z-index: 2;
+    display: flex;
+    anchor-name: --list-btn;
+    padding: .3125rem .3125rem .3125rem .75rem;
+    font-family: Mulish, serif;
+    font-weight: 700;
+    font-size: 1.125rem;
+    color: #ffffff;
+    border-radius: .375rem;
+    cursor: pointer;
+    background-color: transparent;
+    width: 12.875rem;
+    column-gap: .5rem;
+
+    &::after {
+      width: 24px;
+      height: 24px;
+      content: "";
+      background: url("/assets/icons/arrow_drop_down_default.svg") center / contain no-repeat;
+    }
+
+
+    @media(hover: hover) {
+      &:hover {
+        background-color: #D9D9D91F;
+
+        &::after {
+          transition: rotate 200ms;
+          background: url("/assets/icons/arrow_drop_down_active.svg") center / contain no-repeat;
+        }
+      }
+    }
+  }
+}
+
+ul {
+  margin-top: .25rem;
+  position-anchor: --list-btn;
+  top: anchor(bottom);
+  left: anchor(left);
+  width: 12.875rem;
+  padding: .5rem .25rem;
+  border-radius: 6px;
+  background-color: #ffffff;
+
+  ::marker {
+    content: "";
+  }
+
+  > li {
+    width: 100%;
+
+    > button {
+      margin: .3125rem 0;
+      color: var(--color-primary-purple);
+      text-align: start;
+      width: 100%;
+      border-radius: 6px;
+      padding: 4px;
+      font-family: Mulish, serif;
+      font-weight: 400;
+      font-size: .875rem;
+      line-height: 100%;
+      letter-spacing: 2%;
+      background-color: unset;
+      cursor: pointer;
+
+      @media(hover: hover) {
+        &:hover {
+          background-color: #F4E9FB;
+        }
+      }
+    }
+
+  }
+}
+
+
+
