@@ -16,6 +16,4 @@ export class Homepage {
    this.surveyService.loadSurveys();
    this.surveyService.endingSoonSurveys();
   }
-
-  protected readonly SurveyService = SurveyService;
 }

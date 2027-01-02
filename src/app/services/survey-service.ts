@@ -38,9 +38,9 @@ export class SurveyService {
   }
 
   remainingDays(endDate: string) {
-    const today = new Date();
-    const end = new Date(endDate);
-    const diffDate = end.getTime() - today.getTime();
-    return Math.ceil(diffDate / (1000 * 60 * 60 * 24));
+    const today = new Date().setHours(0, 0, 0, 0);
+    const end = new Date(endDate).setHours(0, 0, 0, 0);
+    const diffDate = end - today;
+    return Math.round(diffDate / (1000 * 60 * 60 * 24));
   }
 }

@@ -25,6 +25,8 @@
             <h4 title="{{survey.title}}">{{ survey.title }}</h4>
             <div> @if (surveyService.remainingDays(survey.end_date) > 1) {
               Ends in {{ surveyService.remainingDays(survey.end_date) }} Days
+            } @else if (surveyService.remainingDays(survey.end_date) == 0) {
+              Ends today
             } @else {
               Ends in {{ surveyService.remainingDays(survey.end_date) }} Day
             }
@@ -50,6 +52,8 @@
             <h4 title="{{ survey.title }}">{{ survey.title }}</h4>
             <div>@if (surveyService.remainingDays(survey.end_date) > 1) {
               Ends in {{ surveyService.remainingDays(survey.end_date) }} Days
+            } @else if (surveyService.remainingDays(survey.end_date) == 0) {
+              Ends today
             } @else {
               Ends in {{ surveyService.remainingDays(survey.end_date) }} Day
             }</div>
