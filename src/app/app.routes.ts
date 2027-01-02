@@ -7,6 +7,6 @@ export const routes: Routes = [
     path: "", component: Homepage
   },
   {
-    path: "survey", component: SurveyDetail
+    path: "survey/:id", component: SurveyDetail
   },
 ];

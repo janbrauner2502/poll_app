@@ -13,6 +13,7 @@ export class SurveyService {
     created_at: "",
     category: "",
     title: "",
+    description: "",
     end_date: ""
   })
 
@@ -23,8 +24,6 @@ export class SurveyService {
       .order('id', {ascending: true})
     if (error) return console.error(error);
     this.surveyList.set(surveys ?? []);
-    console.log(this.surveyList().at(0)?.end_date)
-    this.remainingDays(this.surveyList().at(0)?.end_date ?? "")
   }
 
   async endingSoonSurveys() {
